@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+  <!-- Spaceship icon -->
+  <rect width="32" height="32" fill="#080818" rx="6"/>
+  <!-- Fuselage -->
+  <rect x="13" y="7" width="6" height="18" fill="#00e5ff" rx="2"/>
+  <!-- Left wing -->
+  <polygon points="4,22 13,16 13,26" fill="#00e5ff"/>
+  <!-- Right wing -->
+  <polygon points="28,22 19,16 19,26" fill="#00e5ff"/>
+  <!-- Cockpit -->
+  <ellipse cx="16" cy="13" rx="3" ry="4" fill="#080818"/>
+  <ellipse cx="16" cy="13" rx="1.5" ry="2.5" fill="rgba(255,255,255,0.6)"/>
+  <!-- Engine glow -->
+  <ellipse cx="16" cy="27" rx="3" ry="4" fill="rgba(255,100,0,0.8)"/>
+</svg>

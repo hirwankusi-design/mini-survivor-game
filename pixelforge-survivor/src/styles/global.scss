@@ -1,0 +1,106 @@
+// ============================================================
+//  PixelSurvivor — Global SASS Styles
+//  Demonstrates: $variables, @mixin, nesting
+// ============================================================
+
+// ── Color palette ──────────────────────────────────────────
+$color-bg-deep:    #080818;
+$color-bg-panel:   #0f0f28;
+$color-bg-overlay: rgba(4, 4, 18, 0.93);
+$color-primary:    #00e5ff;
+$color-secondary:  #ff3cac;
+$color-accent:     #f9c74f;
+$color-health-hi:  #39ff14;
+$color-health-mid: #f9c74f;
+$color-health-lo:  #ff3c3c;
+$color-text:       #dde8ff;
+$color-text-dim:   #6a7aa0;
+$color-border:     rgba(0, 229, 255, 0.22);
+
+// ── Typography ─────────────────────────────────────────────
+$font-pixel: 'Press Start 2P', monospace;
+$font-ui:    'Orbitron', sans-serif;
+
+// ── Spacing ────────────────────────────────────────────────
+$sp-xs: 4px;
+$sp-sm: 8px;
+$sp-md: 16px;
+$sp-lg: 24px;
+$sp-xl: 40px;
+
+// ── Mixins ─────────────────────────────────────────────────
+
+/// Box-glow: adds neon box-shadow around an element
+@mixin glow($color, $size: 8px) {
+  box-shadow:
+    0 0 $size $color,
+    0 0 ($size * 2) rgba($color, 0.35),
+    inset 0 0 ($size * 0.4) rgba($color, 0.08);
+}
+
+/// Text glow: neon text-shadow
+@mixin text-glow($color) {
+  text-shadow:
+    0 0 6px $color,
+    0 0 18px rgba($color, 0.45);
+}
+
+/// Pixel border: border + glow combo for panels
+@mixin pixel-border($color: $color-primary) {
+  border: 2px solid $color;
+  @include glow($color, 6px);
+}
+
+/// Base dark panel
+@mixin panel {
+  background: $color-bg-panel;
+  border: 1px solid $color-border;
+  border-radius: 4px;
+}
+
+/// Neon button with hover/active states
+@mixin neon-button($bg, $border-color) {
+  background: $bg;
+  border: 2px solid $border-color;
+  color: #fff;
+  cursor: pointer;
+  font-family: $font-pixel;
+  transition: all 0.14s ease;
+  @include glow($border-color, 5px);
+
+  &:hover {
+    transform: scale(1.04);
+    @include glow($border-color, 14px);
+  }
+
+  &:active {
+    transform: scale(0.97);
+  }
+}
+
+// ── Global reset ───────────────────────────────────────────
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: $color-bg-deep;
+}
+
+#app {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: $font-ui;
+  color: $color-text;
+}
